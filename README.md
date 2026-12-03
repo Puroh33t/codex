@@ -1,81 +1,101 @@
-<p align="center"><strong>Codex CLI</strong> is a coding agent from OpenAI that runs locally on your computer.
+# Codex CLI — Banglish Edition
+
+**Codex CLI** holo OpenAI-er ekta coding agent, ja tomar nijer computer-e locally run kore. Eta diye code explore, write, edit, debug, ebong software development-er onek kaj korte parba.
+
 <p align="center">
   <img src="https://github.com/openai/codex/blob/main/.github/codex-cli-splash.png" alt="Codex CLI splash" width="80%" />
 </p>
-</br>
-If you want Codex in your code editor (VS Code, Cursor, Windsurf), <a href="https://developers.openai.com/codex/ide">install in your IDE.</a>
-</br>If you want the desktop app experience, run <code>codex app</code> or visit <a href="https://chatgpt.com/codex?app-landing-page=true">the Codex App page</a>.
-</br>If you are looking for the <em>cloud-based agent</em> from OpenAI, <strong>Codex Web</strong>, go to <a href="https://chatgpt.com/codex">chatgpt.com/codex</a>.</p>
+
+## Kothay use korba?
+
+- **VS Code / Cursor / Windsurf:** Code editor-er moddhe Codex use korte [IDE setup guide](https://developers.openai.com/codex/ide) follow koro.
+- **Desktop app:** `codex app` command run koro, ba [Codex App](https://chatgpt.com/codex?app-landing-page=true) page visit koro.
+- **Cloud-based agent:** OpenAI-er Codex Web use korte [chatgpt.com/codex](https://chatgpt.com/codex) e jao.
 
 ---
 
 ## Quickstart
 
-### Installing and running Codex CLI
+### 1. Codex CLI install ebong run kora
 
-Run the following on Mac or Linux to install Codex CLI:
+**macOS / Linux** terminal-e run koro:
 
 ```shell
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 ```
 
-Run the following on Windows to install Codex CLI:
+**Windows PowerShell**-e run koro:
 
-```shell
+```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
 ```
 
-The standalone installers download from `https://releases.openai.com/codex` by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set `CODEX_INSTALLER_USE_RELEASES_OPENAI_COM` to `false` (`0` and `no` are also accepted):
+Standalone installer default hisebe `https://releases.openai.com/codex` theke download kore. Metadata ba asset download available na hole GitHub Releases fallback hisebe use hoy.
+
+GitHub Releases force korte **macOS / Linux**-e:
 
 ```shell
 curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_INSTALLER_USE_RELEASES_OPENAI_COM=false sh
 ```
 
+**Windows PowerShell**-e:
+
 ```powershell
 $env:CODEX_INSTALLER_USE_RELEASES_OPENAI_COM='false'; irm https://chatgpt.com/codex/install.ps1 | iex
 ```
 
-Codex CLI can also be installed via the following package managers:
+### 2. Package manager diye install
+
+**npm:**
 
 ```shell
-# Install using npm
 npm install -g @openai/codex
 ```
 
+**Homebrew:**
+
 ```shell
-# Install using Homebrew
 brew install --cask codex
 ```
 
-Then simply run `codex` to get started.
+Install complete hole terminal-e `codex` type kore Enter dao. Ebar Codex start hobe.
 
-<details>
-<summary>You can also go to the <a href="https://github.com/openai/codex/releases/latest">latest GitHub Release</a> and download the appropriate binary for your platform.</summary>
+### 3. GitHub Release theke download
 
-Each GitHub Release contains many executables, but in practice, you likely want one of these:
+Chaile [latest GitHub Release](https://github.com/openai/codex/releases/latest) theke tomar platform-er suitable binary download korte paro.
 
-- macOS
-  - Apple Silicon/arm64: `codex-aarch64-apple-darwin.tar.gz`
-  - x86_64 (older Mac hardware): `codex-x86_64-apple-darwin.tar.gz`
-- Linux
+Common options:
+
+- **macOS**
+  - Apple Silicon / arm64: `codex-aarch64-apple-darwin.tar.gz`
+  - Older Mac / x86_64: `codex-x86_64-apple-darwin.tar.gz`
+- **Linux**
   - x86_64: `codex-x86_64-unknown-linux-musl.tar.gz`
   - arm64: `codex-aarch64-unknown-linux-musl.tar.gz`
 
-Each archive contains a single entry with the platform baked into the name (e.g., `codex-x86_64-unknown-linux-musl`), so you likely want to rename it to `codex` after extracting it.
+Archive extract korle platform-specific name-er ekta executable pabe. Proyojon hole extract korar por file-tar naam `codex` kore nao.
 
-</details>
+---
 
-### Using Codex with your ChatGPT plan
+## ChatGPT plan diye Codex use kora
 
-Run `codex` and select **Sign in with ChatGPT**. We recommend signing into your ChatGPT account to use Codex as part of your Plus, Pro, Business, Edu, or Enterprise plan. [Learn more about what's included in your ChatGPT plan](https://help.openai.com/en/articles/11369540-codex-in-chatgpt).
+Terminal-e `codex` run kore **Sign in with ChatGPT** select koro.
 
-You can also use Codex with an API key, but this requires [additional setup](https://developers.openai.com/codex/auth#sign-in-with-an-api-key).
+Plus, Pro, Business, Edu, ba Enterprise plan-er part hisebe Codex use korte ChatGPT account diye sign in korar recommendation deya hoy. Plan-e ki ki included ache, seta [ekhane dekho](https://help.openai.com/en/articles/11369540-codex-in-chatgpt).
 
-## Docs
+API key diyeo Codex use kora jay, kintu tar jonno extra configuration lagbe. Details-er jonno [API key sign-in guide](https://developers.openai.com/codex/auth#sign-in-with-an-api-key) follow koro.
 
-- [**Codex Documentation**](https://developers.openai.com/codex)
-- [**Contributing**](./docs/contributing.md)
-- [**Installing & building**](./docs/install.md)
-- [**Open source fund**](./docs/open-source-fund.md)
+## aro documentation
 
-This repository is licensed under the [Apache-2.0 License](LICENSE).
+- [Codex Documentation](https://developers.openai.com/codex)
+- [Contributing Guide](./docs/contributing.md)
+- [Install & Build Guide](./docs/install.md)
+- [Open Source Fund](./docs/open-source-fund.md)
+
+## Language note
+
+Ei branch-e README documentation Banglish-e adapt kora hoyeche. Codex-er source code, command, configuration key, API, technical identifier, ebong upstream behavior unchanged rakha hoyeche. Original technical meaning maintain korar jonno proyojon moto English technical terms use kora hoyeche.
+
+## License
+
+Ei repository [Apache-2.0 License](LICENSE)-er under-e licensed. Original project-er license ebong attribution terms follow koro.
